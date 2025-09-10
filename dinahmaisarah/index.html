@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Special Girl</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe8e8 0%, #f8d6ff 100%);
+            color: #5a3d5c;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 20px rgba(146, 84, 150, 0.2);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #d47daa;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #8e5a9b;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #f4d3e7;
+            color: #ffffff;
+        }
+
+        /* Page Container */
+        .page-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* Home Page */
+        .home-page {
+            text-align: center;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(146, 84, 150, 0.15);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #d47daa;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(146, 84, 150, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 40px;
+            color: #d47daa;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #8e5a9b;
+        }
+
+        /* Home Page Gallery */
+        .home-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .home-gallery-item {
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 8px 15px rgba(146, 84, 150, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .home-gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .home-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .home-gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Pictures Page */
+        .pictures-page {
+            display: none;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 8px 15px rgba(146, 84, 150, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            display: block;
+            max-width: 90%;
+            max-height: 80%;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        /* Affirmations Page */
+        .affirmations-page {
+            display: none;
+        }
+
+        .affirmation-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .affirmation-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(146, 84, 150, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .affirmation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(146, 84, 150, 0.25);
+        }
+
+        .affirmation-card:before {
+            content: '"';
+            font-size: 80px;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            color: rgba(212, 125, 170, 0.2);
+            font-family: Georgia, serif;
+        }
+
+        .affirmation-card p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #5a3d5c;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .heart-btn {
+            background: none;
+            border: none;
+            color: #d47daa;
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            color: #8e5a9b;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+            }
+            
+            .nav-links li {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                <span>For My Girl</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-page="home-page">Home</a></li>
+                <li><a href="#" data-page="pictures-page">Pictures</a></li>
+                <li><a href="#" data-page="affirmations-page">Affirmations</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <!-- Home Page -->
+        <div class="home-page">
+            <div class="hero">
+                <h1>Welcome to Your Special Place Sayang and wishing you a great 22</h1>
+                <p>A little corner of the internet just for you, filled with beauty, inspiration, and love that is created by your lovely boyfriend.</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-home"></i>
+                    <h3>Comforting Home</h3>
+                    <p>Your safe space to relax and feel loved whenever you need it and ofcourse whenever you need me and miss me sayang.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-image"></i>
+                    <h3>Beautiful Pictures</h3>
+                    <p>A collection of lovely images to brighten your day and bring you joy.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Positive Affirmations</h3>
+                    <p>Words of love and encouragement to remind you how amazing you are, how lovely you are, how attractive you always been to me and how our first meet makes me blush.</p>
+                </div>
+            </div>
+            
+            <div class="hero" style="margin-top: 40px;">
+                <h2>Special Memories</h2>
+                <p>Some beautiful moments captured just for you</p>
+            </div>
+            
+            <div class="home-gallery">
+                <div class="home-gallery-item">
+                    <img src="images/dinah1.jpg" >
+                </div>
+                <div class="home-gallery-item">
+                    <img src="images/dinah2.jpg">
+                </div>
+                <div class="home-gallery-item">
+                    <img src="images/dinah3.jpg">
+                </div>
+                <div class="home-gallery-item">
+                    <img src="images/dinah4.jpg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Pictures Page -->
+        <div class="pictures-page">
+            <div class="hero">
+                <h1>Beautiful Images</h1>
+                <p>Sayang this is the most pictures I find attractive about you and love about you.</p>
+            </div>
+            
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="images/dinah5.jpg">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/dinah1.jpg">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/dinah2.jpg">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/dinah3.jpg">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/dinah4.jpg">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/dinah8.jpg">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/dinah9.jpg">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/dinah10.jpg">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/dinah11.jpg">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/dinah12.jpg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Affirmations Page -->
+        <div class="affirmations-page">
+            <div class="hero">
+                <h1>Words of Affirmation</h1>
+                <p>Reminders of how wonderful you are. Save your favorites with the heart button!</p>
+            </div>
+            
+            <div class="affirmation-cards">
+                <div class="affirmation-card">
+                    <p>Sayang remember the first time we met, actually I was really shy and I can imagine how can I bag a women like you.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="affirmation-card">
+                    <p>Sayang if anyone didnt ever told u that i love you, then I LOVE YOUUU</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="affirmation-card">
+                    <p>sayang you dont know how much I appreciate your presence and I appreciate everyhting that u did to me.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="affirmation-card">
+                    <p>Sayang I cant believe we can be together it felt like a dream come true on what type a person you are.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="affirmation-card">
+                    <p>Janji jangan tinggalkan I dah sayang your beauty, your love and yourself is a part of me.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="affirmation-card">
+                    <p>you realise tak sayang that we made for each other, because we literally cant go on days without each other.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="affirmation-card">
+                    <p>Sayang didnt you know everytime you became freaky it makes me brick out HAHAHAH.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="affirmation-card">
+                    <p>week 3 of making this website she doesnt know how much her presence brings me joy and love.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="affirmation-card">
+                    <p>Sayang when your eyes looks at me all I can see is a blessing that Allah bestowed upon me.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                                <div class="affirmation-card">
+                    <p>Sayang do u realised how i always called u that, because all i can think of is I LOVE YOU SAYANG.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                                <div class="affirmation-card">
+                    <p>Didn't you know, that the most thing I love about you is the way you freaky ahhh women like me.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                                <div class="affirmation-card">
+                    <p>Sayang everytime I said that I love u, I appreciate u and wants ur attention I really did mean it.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                                <div class="affirmation-card">
+                    <p>Sayang how can someone so beautiful like u is attracted to somebody like me I LOVE YOU.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                                <div class="affirmation-card">
+                    <p>Anything happens pon sayang please dont gave up on us.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                                <div class="affirmation-card">
+                    <p>I hope Allah make sure to ease our relationship.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                                <div class="affirmation-card">
+                    <p>The amount of love I have for you is immence.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+                                <div class="affirmation-card">
+                    <p>I dont want anything but the best for you sayang.</p>
+                    <button class="heart-btn"><i class="far fa-heart"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <footer>
+        <p>Made with <i class="fas fa-heart" style="color: #d47daa;"></i> just for you</p>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Hide all pages
+                document.querySelectorAll('.home-page, .pictures-page, .affirmations-page').forEach(page => {
+                    page.style.display = 'none';
+                });
+                
+                // Show the selected page
+                const pageId = this.getAttribute('data-page');
+                document.querySelector(`.${pageId}`).style.display = 'block';
+            });
+        });
+
+        // Heart button functionality
+        document.querySelectorAll('.heart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.style.color = '#d47daa';
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                }
+            });
+        });
+
+        // Lightbox functionality
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeModal = document.querySelector('.close');
+
+        // Add click event to all gallery images
+        document.querySelectorAll('.gallery-item img, .home-gallery-item img').forEach(img => {
+            img.addEventListener('click', function() {
+                modal.style.display = 'flex';
+                modalImg.src = this.src;
+            });
+        });
+
+        // Close modal when clicking X
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside the image
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
